@@ -45,13 +45,45 @@ tag vX.Y       =  sobe em PRODUCAO
 
 ---
 
+## Subir SO o seu card
+
+O deploy e cumulativo: a tag leva **tudo que esta na main ate o commit taggeado**. Para a release conter so o seu card, siga a receita:
+
+**1. Antes de mergear, olhe o que ja esta na main esperando release:**
+
+```bash
+git fetch --tags origin
+git log $(git describe --tags --abbrev=0 origin/main)..origin/main --oneline
+```
+
+- **Saiu vazio?** Otimo — producao ja esta igual a main. Seu merge sera a unica novidade, e a tag vai levar exatamente o seu card.
+- **Apareceu coisa de outros?** Isso vai junto na sua tag (esta antes de voce na main). Em geral, tudo bem: se esta na main, passou por PR + CI + homolog e esta pronto pra producao — esse e o combinado do fluxo. Se mesmo assim algo ai nao puder subir, fale com o autor antes de taggear.
+
+**2. Merge o seu PR** — homolog sobe sozinho. Valide.
+
+**3. Taggeie o commit do SEU merge (nao a ponta da main):**
+
+Pegue o sha na pagina do seu PR (aparece como "merged commit `abc1234`") e:
+
+```bash
+git fetch origin
+git tag -a v1.7 abc1234 -m "Release v1.7 - V4MOS-1234"
+git push origin v1.7
+```
+
+Taggeando o commit do seu merge, **qualquer coisa que outros mergearem depois de voce fica de fora** da release — mesmo que ja esteja na main.
+
+Resumo: o que entrou **antes** do seu merge vai junto (e deve estar pronto, por contrato); o que entrou **depois** voce exclui taggeando o seu commit. E quanto mais rapido voce taggeia depois de validar, menor a chance de acumular carona.
+
+---
+
 ## Perguntas rapidas
 
 **Merge na main vai pra producao?**
 Nao. Merge so vai ate homolog. Producao e SO via tag — pode mergear sem medo.
 
 **A tag leva so o meu card?**
-A tag leva TUDO que esta na main ate aquele commit. Se entrou coisa de outros antes da sua, vai junto — e ta tudo bem, ja passou por PR + CI + homolog. Quer excluir o que entrou DEPOIS do seu merge? Taggeie o commit do seu merge: `git tag -a v1.7 <sha-do-seu-merge>`.
+Depende do que ja estava na main — veja a receita completa em [Subir SO o seu card](#subir-so-o-seu-card).
 
 **Deu ruim em producao, e agora?**
 Revert do PR (botao no proprio PR) -> merge -> nova tag. Emergencia: aba Actions -> run de deploy da tag anterior -> "Re-run all jobs" (redeploya a versao boa).
