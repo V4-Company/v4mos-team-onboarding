@@ -29,6 +29,7 @@ code v4mos.code-workspace
 - [Arquitetura Geral](docs/architecture.md) - Visao macro do sistema, como os servicos se conectam
 - [Setup Local](docs/local-setup.md) - Passo a passo detalhado para rodar tudo localmente
 - [Primeira Semana](docs/first-week.md) - Checklist de onboarding e tarefas guiadas
+- [Deploy e Releases](docs/deploy.md) - Como subir as coisas em homolog e producao (trunk-based, tags, Linear)
 
 ## Onboarding Checklist
 
