@@ -39,7 +39,9 @@ tag vX.Y       =  sobe em PRODUCAO
 
 3. O deploy de producao roda sozinho. **Acompanhe o run na aba Actions ate o fim** — taggeou, e seu ate ficar verde.
 
-4. Deploy verde? Move seu card para **Deployed** no Linear.
+4. **So no v4mos-frontend, tem 1 passo a mais**: o run verde cria o deployment de producao na Vercel, mas o dominio so troca depois do **Promote**. Abra o projeto na Vercel -> Deployments -> ache o deployment da tag (o mais recente de Production) -> menu `...` -> **Promote to Production**. Sem isso, o site continua servindo a versao anterior. Nos outros repos nao existe esse passo.
+
+5. Deploy verde (e promovido, no caso do front)? Move seu card para **Deployed** no Linear.
 
 > ⚠️ Formato da tag e **exatamente `vX.Y`** (`v1.7`, nunca `v1.7.1`). Tag com patch deploya mas quebra o rastreio no Linear.
 
@@ -103,6 +105,6 @@ Qualquer dev com write. Avisa no canal antes se a tag leva trabalho de outros.
 | v4mos | hml (so os packages alterados) | prd (tudo) |
 | v4mos-api | homolog (CodePipeline) | production (CodePipeline) |
 | v4mos-data | stage `homolog` (SST) | stage `production` (SST) |
-| v4mos-frontend | staging (URL no log do Actions) | Production (Vercel) |
+| v4mos-frontend | staging (URL no log do Actions) | Production (Vercel) + **Promote manual** no dashboard |
 
 No frontend, PRs tambem ganham **Preview** automatico da Vercel antes do merge.
