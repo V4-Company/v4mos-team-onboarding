@@ -107,6 +107,12 @@ Todos os repos tem gatilho manual na aba Actions ("Run workflow") para casos exc
 
 **Posso taggear direto de uma branch?** Nao — tag sempre num commit da main (o fluxo assume que o commit passou por PR + CI + homolog).
 
+**Quero subir SO o meu card, sem misturar. Como?** Nao existe release seletiva — a tag leva tudo ate aquele commit. Tres saidas legitimas:
+
+1. *Timing*: release e barata. Mergeou, validou homolog, taggeia na hora — se a main estava igual a prd antes do seu merge, a release e exatamente o seu card.
+2. *Tag num commit especifico*: a tag nao precisa ser na ponta. `git tag -a vX.Y <sha-do-seu-merge>` sobe ate o seu merge e exclui o que veio depois.
+3. O que **nao** da: pular trabalho que esta ANTES do seu na main. O contrato do trunk-based e que tudo que entra na main esta pronto pra producao — se algo nao pode aparecer em prd ainda, o instrumento e feature flag, nao segurar release.
+
 **Como sei qual a proxima versao?** `git tag --sort=-v:refname | head -1` e soma 1 no minor. O release em Development no Linear ja mostra o nome calculado.
 
 **Quem pode soltar release?** Qualquer dev com write. Combine com o time no canal antes de taggear se a release leva trabalho de outros.
